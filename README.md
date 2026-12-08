@@ -24,6 +24,37 @@ comes from a separate orifice test, but it is itself a flow measurement. Quote t
 for the inputs you actually had. Carr's index and Hausner ratio are never model inputs,
 because the target is a band of Carr's index.
 
+## Project documents
+
+| Document | Files |
+|---|---|
+| Mini project report (MIT-VPU format) | [PDF](reports/final_report/FlowLytix_Mini_Project_Report.pdf) · [Word](reports/final_report/FlowLytix_Mini_Project_Report.docx) |
+| Project report v2.0 (industry edition) | [PDF](reports/final_report/FlowLytix_Project_Report_v2.0.pdf) · [Word](reports/final_report/FlowLytix_Project_Report_v2.0.docx) |
+| Research paper draft (IEEE format) | [PDF](reports/research_paper/FlowLytix_Research_Paper_Draft.pdf) · [Word](reports/research_paper/FlowLytix_Research_Paper_Draft.docx) |
+| Main analysis notebook | [notebooks/mini_project.ipynb](notebooks/mini_project.ipynb) |
+| Report, paper and notebook figures | [results/figures/](results/figures/) |
+
+### Screenshots
+
+| Landing page | Exact USP result |
+|---|---|
+| ![Landing page](docs/screenshots/landing.jpg) | ![Exact USP classification](docs/screenshots/classify_exact.jpg) |
+| **ML estimate with caveats** | **Model performance** |
+| ![ML estimate](docs/screenshots/classify_ml.jpg) | ![Model performance](docs/screenshots/model_perf.jpg) |
+| **Admin overview** | **Live on AWS over HTTPS** |
+| ![Admin overview](docs/screenshots/admin_overview.jpg) | ![Live on AWS](docs/screenshots/live_aws.jpg) |
+
+More in [docs/screenshots/](docs/screenshots/).
+
+### Main references
+
+- L. Pereira Diaz et al., "Machine learning approaches to the prediction of powder flow behaviour of
+  pharmaceutical materials from physical properties," *Digital Discovery*, 2023.
+  [doi:10.1039/D2DD00106C](https://doi.org/10.1039/D2DD00106C)
+- M. Salehian et al., "A hybrid system of mixture models for the prediction of particle size and shape,
+  density, and flowability of pharmaceutical powder blends," *Int. J. Pharm.: X*, 2024.
+  [doi:10.1016/j.ijpx.2024.100298](https://doi.org/10.1016/j.ijpx.2024.100298)
+
 ## Project structure
 
 ```text
