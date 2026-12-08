@@ -1,7 +1,7 @@
 """Read-only access to the audit trail."""
 from __future__ import annotations
 
-from typing import Annotated, Optional
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 
@@ -14,7 +14,7 @@ router = APIRouter(tags=["audit"])
 @router.get("/audit")
 def read_audit(admin: Annotated[User, Depends(require(*ADMINS))], db: DbSession,
                limit: Annotated[int, Query(ge=1, le=500)] = 100, offset: Offset = 0,
-               action: Annotated[Optional[str], Query(max_length=64)] = None):
+               action: Annotated[str | None, Query(max_length=64)] = None):
     query = db.query(AuditLog)
     if action:
         query = query.filter(AuditLog.action == action)

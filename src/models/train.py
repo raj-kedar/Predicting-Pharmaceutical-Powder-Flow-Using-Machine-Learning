@@ -51,7 +51,7 @@ def train_all(data_dir: Path, out_dir: Path, version: str) -> list[dict]:
         bundle = {
             "version": version, "task": "poor_flow", "tier": tier,
             "model": make().fit(X, y, 2), "features": features, "classes": CLASSES,
-            "n_materials": int(df.Material.nunique()), "n_rows": int(len(df)), **metrics,
+            "n_materials": int(df.Material.nunique()), "n_rows": len(df), **metrics,
             "majority_baseline": baseline, "confusion_matrix": cm.tolist(),
             "validation": "leave-one-material-out; every test material unseen",
             "basis": (f"Detects powders whose compressibility indicates genuinely problematic "

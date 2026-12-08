@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import hmac
-from typing import Annotated, Iterator
+from collections.abc import Iterator
+from typing import Annotated
 
 from fastapi import Depends, HTTPException, Path, Query, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -52,7 +53,8 @@ def require_password_change(db: Session, user: User) -> None:
 
 
 def current_user(request: Request, db: DbSession, settings: AppSettings,
-                 creds: HTTPAuthorizationCredentials | None = Depends(bearer)) -> User:
+                 creds: HTTPAuthorizationCredentials | None = Depends(bearer),  # noqa: B008 - FastAPI idiom
+                 ) -> User:
     if creds is None:
         raise _unauthorized("Not authenticated")
     payload = decode_token(settings.secret_key, creds.credentials)

@@ -11,10 +11,10 @@
 ## Checklist
 - [ ] PR title follows convention (e.g. `feat: classification models`)
 - [ ] CI and tests pass
-- [ ] No files under `data/raw/` modified
-- [ ] No secrets, `.env`, credentials or confidential lab data committed
+- [ ] Existing files under `data/raw/` not modified (new datasets may be added)
+- [ ] No secrets, `.env` or credentials committed
 - [ ] Target leakage considered (for data/feature/model changes)
 - [ ] Random seeds fixed; new dependencies added to requirements
-- [ ] Docs / `docs/team_contributions.md` updated if relevant
+- [ ] README / docs updated if relevant
 
 ## Related issue / notes

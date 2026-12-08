@@ -44,8 +44,8 @@ def _sqlite_statements() -> list[str]:
 
 
 def _postgres_statements() -> list[str]:
-    out = ["CREATE OR REPLACE FUNCTION pf_abort() RETURNS trigger LANGUAGE plpgsql AS "
-           "$$ BEGIN RAISE EXCEPTION USING MESSAGE = TG_ARGV[0]; END $$"]
+    out = [("CREATE OR REPLACE FUNCTION pf_abort() RETURNS trigger LANGUAGE plpgsql AS "
+            "$$ BEGIN RAISE EXCEPTION USING MESSAGE = TG_ARGV[0]; END $$")]
     for name, timing, table, condition, message in _RULES:
         when = f" WHEN ({condition})" if condition else ""
         out.append(f"CREATE OR REPLACE TRIGGER {name} {timing} ON {table} FOR EACH ROW{when} "

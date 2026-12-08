@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import copy
 import datetime as dt
-from typing import Annotated, Optional
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -39,7 +39,7 @@ class Person(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str = Field(min_length=1, max_length=80)
     role: str = Field("", max_length=120)
-    photo_id: Optional[str] = Field(None, pattern=r"^[0-9a-f]{32}$")
+    photo_id: str | None = Field(None, pattern=r"^[0-9a-f]{32}$")
 
     _clean = field_validator("name", "role", mode="before")(_text)
 

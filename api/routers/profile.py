@@ -85,7 +85,7 @@ def discard_image(request: Request, db, image_id: str | None) -> None:
     db.commit()
     try:
         request.app.state.storage.delete(key)
-    except Exception as exc:   # the database no longer points at it; log and move on
+    except Exception as exc:  # noqa: BLE001 - the database no longer points at it; log and move on
         log.warning("Could not delete stored image %s: %s", key, exc)
 
 

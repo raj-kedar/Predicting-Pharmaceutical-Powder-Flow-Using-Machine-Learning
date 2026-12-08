@@ -33,9 +33,7 @@ def hash_password(password: str) -> str:
     salt = os.urandom(_SALT_BYTES)
     key = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=_SCRYPT_N, r=_SCRYPT_R,
                          p=_SCRYPT_P, dklen=_KEY_LEN, maxmem=_MAX_MEM)
-    return "scrypt${}${}${}${}${}".format(_SCRYPT_N, _SCRYPT_R, _SCRYPT_P,
-                                          base64.b64encode(salt).decode(),
-                                          base64.b64encode(key).decode())
+    return f"scrypt${_SCRYPT_N}${_SCRYPT_R}${_SCRYPT_P}${base64.b64encode(salt).decode()}${base64.b64encode(key).decode()}"
 
 
 def verify_password(password: str, stored: str) -> bool:

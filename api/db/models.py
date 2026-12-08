@@ -10,8 +10,20 @@ from __future__ import annotations
 import datetime as dt
 import enum
 
-from sqlalchemy import (JSON, Boolean, Column, DateTime, Enum, Float, ForeignKey, Integer, String,
-                        Text, UniqueConstraint, event)
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    Column,
+    DateTime,
+    Enum,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    event,
+)
 from sqlalchemy.orm import Session, declarative_base, relationship
 from sqlalchemy.types import TypeDecorator
 
@@ -19,7 +31,7 @@ Base = declarative_base()
 
 
 def utcnow() -> dt.datetime:
-    return dt.datetime.now(dt.timezone.utc)
+    return dt.datetime.now(dt.UTC)
 
 
 class UTCDateTime(TypeDecorator):
@@ -32,14 +44,14 @@ class UTCDateTime(TypeDecorator):
             return None
         if value.tzinfo is None:
             raise ValueError("Naive datetime rejected; use an aware UTC datetime.")
-        return value.astimezone(dt.timezone.utc)
+        return value.astimezone(dt.UTC)
 
     def process_result_value(self, value, dialect):
         if value is None:
             return None
         if value.tzinfo is None:
-            return value.replace(tzinfo=dt.timezone.utc)
-        return value.astimezone(dt.timezone.utc)
+            return value.replace(tzinfo=dt.UTC)
+        return value.astimezone(dt.UTC)
 
 
 class Role(str, enum.Enum):
@@ -238,4 +250,4 @@ def _protect_records(session, _context, _instances):
             raise ValueError("The audit log is append-only.")
     for obj in session.deleted:
         if isinstance(obj, (AuditLog, Prediction, Sample, Payment)):
-            raise ValueError(f"{type(obj).__name__} records are never hard-deleted.")
+            raise ValueError(f"{type(obj).__name__} records are never hard-deleted.")  # noqa: TRY004

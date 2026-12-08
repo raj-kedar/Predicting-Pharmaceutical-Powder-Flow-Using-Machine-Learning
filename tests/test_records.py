@@ -92,7 +92,7 @@ def test_invalid_classify_inputs_are_422(client, analyst, body):
 @pytest.mark.parametrize("literal", ["NaN", "Infinity", "-Infinity", "1e999"])
 def test_non_finite_json_is_rejected(client, analyst, literal):
     _, headers = analyst
-    raw = ('{"bulk_density":0.5,"angle_of_repose":30,"particle_size_um":%s}' % literal).encode()
+    raw = ('{"bulk_density":0.5,"angle_of_repose":30,"particle_size_um":' + literal + '}').encode()
     response = client.post("/classify", content=raw,
                            headers={**headers, "Content-Type": "application/json"})
     assert response.status_code == 422
@@ -241,9 +241,8 @@ def test_orm_blocks_audit_changes(client, analyst, db):
 def test_database_blocks_tampering_even_outside_the_api(client, analyst, app, statement):
     _, headers = analyst
     _predict(client, headers)
-    with pytest.raises(DBAPIError):
-        with app.state.engine.begin() as connection:
-            connection.execute(text(statement))
+    with pytest.raises(DBAPIError), app.state.engine.begin() as connection:
+        connection.execute(text(statement))
 
 
 def test_database_allows_only_one_review(client, analyst, reviewer, app, db):
@@ -251,9 +250,8 @@ def test_database_allows_only_one_review(client, analyst, reviewer, app, db):
     _, reviewer_headers = reviewer
     prediction_id = _predict(client, headers)["prediction_id"]
     client.post(f"/predictions/{prediction_id}/review", headers=reviewer_headers)
-    with pytest.raises(DBAPIError):
-        with app.state.engine.begin() as connection:
-            connection.execute(text("UPDATE predictions SET review_comment='changed'"))
+    with pytest.raises(DBAPIError), app.state.engine.begin() as connection:
+        connection.execute(text("UPDATE predictions SET review_comment='changed'"))
     assert db.get(Prediction, prediction_id).review_comment == ""
 
 
@@ -286,9 +284,9 @@ def test_startup_fails_without_secret(settings):
 
     from api.main import create_app
     from src.config import ConfigError
-    with pytest.raises(ConfigError):
-        with TestClient(create_app(dataclasses.replace(settings, secret_key="short"))):
-            pass
+    with pytest.raises(ConfigError), TestClient(
+            create_app(dataclasses.replace(settings, secret_key="short"))):
+        pass
 
 
 def test_migration_preserves_rows_and_refuses_overwrite(tmp_path):

@@ -1,7 +1,7 @@
 """Prediction history and independent review."""
 from __future__ import annotations
 
-from typing import Annotated, Optional
+from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, status
 from sqlalchemy.orm import joinedload
@@ -30,7 +30,7 @@ def _summary(row: Prediction) -> dict:
 @router.get("")
 def list_predictions(user: CurrentUser, db: DbSession,
                      limit: Annotated[int, Query(ge=1, le=200)] = 50, offset: Offset = 0,
-                     path: Optional[EnginePath] = None, reviewed: Optional[bool] = None):
+                     path: EnginePath | None = None, reviewed: bool | None = None):
     query = db.query(Prediction).options(joinedload(Prediction.sample))
     if user.role == Role.analyst:
         query = query.filter(Prediction.user_id == user.id)
@@ -58,7 +58,7 @@ def get_prediction(prediction_id: ResourceId, user: CurrentUser, db: DbSession):
 
 @router.post("/{prediction_id}/review")
 def review(prediction_id: ResourceId, request: Request, reviewer: Reviewer, db: DbSession,
-           body: Annotated[Optional[ReviewIn], Body()] = None):
+           body: Annotated[ReviewIn | None, Body()] = None):
     row = db.get(Prediction, prediction_id)
     if row is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No such prediction")

@@ -68,15 +68,15 @@ def update_user(user_id: ResourceId, body: UserUpdate, request: Request, admin: 
 
     deactivating = "is_active" in fields and body.is_active is False
     new_role = body.role if "role" in fields else user.role
-    if user.is_active and user.role in ADMINS and (deactivating or new_role not in ADMINS):
-        if not _others(db, ADMINS, user.id):
-            raise HTTPException(status.HTTP_409_CONFLICT,
-                                "This is the last active admin and cannot be removed.")
-    if user.is_active and user.role == Role.superadmin and (
-            deactivating or new_role != Role.superadmin):
-        if not _others(db, (Role.superadmin,), user.id):
-            raise HTTPException(status.HTTP_409_CONFLICT,
-                                "This is the last active superadmin and cannot be removed.")
+    if (user.is_active and user.role in ADMINS and (deactivating or new_role not in ADMINS)
+            and not _others(db, ADMINS, user.id)):
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            "This is the last active admin and cannot be removed.")
+    if (user.is_active and user.role == Role.superadmin
+            and (deactivating or new_role != Role.superadmin)
+            and not _others(db, (Role.superadmin,), user.id)):
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            "This is the last active superadmin and cannot be removed.")
 
     changed = sorted(fields)
     for name in changed:
