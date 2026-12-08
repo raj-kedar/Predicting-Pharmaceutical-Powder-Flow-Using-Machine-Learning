@@ -2,8 +2,6 @@
 sklearn dependency, which matters because sklearn is blocked by Application
 Control policy on the target Windows machine."""
 import numpy as np
-
-
 # Vectorised CART (Gini) + bagged forest. No sklearn needed.
 class Tree:
     def __init__(self,max_depth=None,min_leaf=1,max_features=None,rng=None):
