@@ -33,6 +33,7 @@ because the target is a band of Carr's index.
 | Research paper draft (IEEE format) | [PDF](reports/research_paper/FlowLytix_Research_Paper_Draft.pdf) · [Word](reports/research_paper/FlowLytix_Research_Paper_Draft.docx) |
 | Main analysis notebook | [notebooks/mini_project.ipynb](notebooks/mini_project.ipynb) |
 | Report, paper and notebook figures | [results/figures/](results/figures/) |
+| Datasets (laboratory, augmented, compiled) | [data/raw/](data/raw/) · result tables in [results/tables/](results/tables/) |
 
 ### Screenshots
 
@@ -71,7 +72,7 @@ src/            ML and domain code, independent of the web layer
 config/         development, testing and production settings
 scripts/        seed, train, build_manifest, migrate_legacy_db
 tests/          automated test suite
-data/raw/       immutable source data (not committed)
+data/raw/       immutable source datasets (see data/raw/README.md)
 data/app/       runtime SQLite database (not committed)
 models/         trained models and checksum manifest (not committed)
 app/            Preact + TypeScript + Vite frontend, served by the API

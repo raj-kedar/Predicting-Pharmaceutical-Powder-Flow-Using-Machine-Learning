@@ -1,0 +1,7 @@
+,accuracy,balanced_acc,macro_f1,within_1,mean_class_dist
+Logistic Regression,0.6667,0.3948,0.4219,0.7961,0.6941
+Decision Tree,0.5137,0.4151,0.4177,0.8392,0.898
+Gradient Boosting,0.4549,0.3479,0.3632,0.8824,0.7569
+SVM (RBF),0.5412,0.2619,0.2807,0.898,0.6
+Random Forest,0.4745,0.2269,0.225,0.8706,0.8431
+Dummy (most frequent),0.3804,0.1292,0.084,0.7725,1.2824

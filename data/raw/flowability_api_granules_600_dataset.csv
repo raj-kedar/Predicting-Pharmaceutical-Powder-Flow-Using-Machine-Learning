@@ -1,0 +1,181 @@
+Sample_ID,Material,Material_Type,Bulk_Density_g_mL,Tapped_Density_g_mL,Angle_of_Repose_deg,Carrs_Index_percent,Hausners_Ratio,Flow_Rate_g_s,Moisture_Content_percent,Mean_Particle_Size_um,Flowability_Class,Material_ID,Material_Type_ID
+1,Aspirin Granules,API Granule,0.562,0.743,37.21,24.39,1.323,4.72,3.36,117.7,Passable,8,1
+3,Metformin HCl Granules,API Granule,0.552,0.794,38.08,30.51,1.439,3.6,5.03,94.3,Poor,42,1
+5,Aspirin Granules,API Granule,0.528,0.698,36.41,24.37,1.322,5.68,3.21,131.3,Passable,8,1
+8,Diclofenac Sodium Granules,API Granule,0.571,0.728,34.57,21.49,1.274,6.43,2.36,123.7,Passable,23,1
+9,Diclofenac Sodium Granules,API Granule,0.573,0.704,31.94,18.65,1.229,6.54,1.99,123,Fair,23,1
+11,Diclofenac Sodium Granules,API Granule,0.563,0.714,31.17,21.15,1.268,6.56,2.42,139.8,Passable,23,1
+16,Amoxicillin Granules,API Granule,0.785,1.021,34.98,23.08,1.3,5.36,2.7,124.5,Passable,6,1
+18,Naproxen Granules,API Granule,0.779,0.983,35.98,20.74,1.262,5.85,2.32,116.6,Passable,46,1
+19,Ibuprofen Granules,API Granule,0.499,0.722,40.31,30.9,1.447,3.2,3.4,103.9,Poor,33,1
+31,Ranitidine HCl Granules,API Granule,0.572,0.765,38.52,25.25,1.338,5.24,3.23,125.1,Poor,57,1
+39,Atorvastatin Granules,API Granule,0.697,0.856,28.68,18.51,1.227,6.08,2.67,136.9,Fair,9,1
+40,Ranitidine HCl Granules,API Granule,0.629,0.855,40.13,26.36,1.358,4.84,1.85,140.8,Poor,57,1
+41,Aceclofenac Granules,API Granule,0.719,0.936,33.59,23.19,1.302,4.53,3.31,117.5,Passable,2,1
+43,Paracetamol Granules,API Granule,0.401,0.527,36.9,23.88,1.314,5.24,2.57,141.2,Passable,49,1
+49,Omeprazole Granules,API Granule,0.48,0.627,36.66,23.54,1.308,4.67,3.78,115.8,Passable,47,1
+50,Theophylline Granules,API Granule,0.548,0.657,29.28,16.51,1.198,6.57,3.26,142.7,Fair,68,1
+56,Aceclofenac Granules,API Granule,0.73,1.003,37.69,27.22,1.374,4.08,3.14,105.3,Poor,2,1
+65,Paracetamol Granules,API Granule,0.351,0.447,32.28,21.39,1.272,6.03,2.55,138.5,Passable,49,1
+70,Naproxen Granules,API Granule,0.726,0.969,35.63,25.11,1.335,5.15,2.67,115,Poor,46,1
+73,Aspirin Granules,API Granule,0.561,0.753,33.4,25.45,1.341,4.75,3.21,114.5,Poor,8,1
+74,Ketoprofen Granules,API Granule,0.705,0.867,30.27,18.68,1.23,5.93,3.15,132.5,Fair,35,1
+75,Glimepiride Granules,API Granule,0.514,0.721,38.42,28.68,1.402,3.44,3.77,103.4,Poor,27,1
+76,Amlodipine Granules,API Granule,0.623,0.923,45.54,32.48,1.481,3.2,3.6,96.2,Poor,5,1
+77,Ibuprofen Granules,API Granule,0.497,0.695,36.68,28.45,1.398,3.88,3.43,117.5,Poor,33,1
+81,Omeprazole Granules,API Granule,0.409,0.528,38.47,22.61,1.292,4.58,4.01,124.7,Passable,47,1
+84,Theophylline Granules,API Granule,0.591,0.759,38.58,22.09,1.284,6.02,2.22,139.4,Passable,68,1
+86,Atorvastatin Granules,API Granule,0.632,0.775,31.46,18.54,1.228,6.92,2.28,146.1,Fair,9,1
+87,Diclofenac Sodium Granules,API Granule,0.641,0.816,34.47,21.49,1.274,6.02,1.6,132.7,Passable,23,1
+91,Theophylline Granules,API Granule,0.598,0.714,29.37,16.17,1.193,7.36,1.45,125.7,Fair,68,1
+98,Aceclofenac Granules,API Granule,0.7,0.949,42.31,26.25,1.356,3.98,4.17,131.1,Poor,2,1
+99,Amoxicillin Granules,API Granule,0.733,0.918,35.51,20.18,1.253,6.36,2.15,123.3,Passable,6,1
+101,Omeprazole Granules,API Granule,0.482,0.621,35,22.39,1.288,4.87,2.11,135.7,Passable,47,1
+103,Ciprofloxacin Granules,API Granule,0.713,0.886,32.9,19.52,1.243,6.78,3.04,139.5,Fair,15,1
+104,Aceclofenac Granules,API Granule,0.728,1.003,39.55,27.39,1.377,4.49,3.92,133.5,Poor,2,1
+110,Ciprofloxacin Granules,API Granule,0.632,0.77,34.02,17.9,1.218,6.84,2.54,137.2,Fair,15,1
+112,Amoxicillin Granules,API Granule,0.813,1.051,37.35,22.7,1.294,5.07,2.38,133.1,Passable,6,1
+121,Naproxen Granules,API Granule,0.728,0.926,32.97,21.37,1.272,5.7,3.43,163.1,Passable,46,1
+123,Ketoprofen Granules,API Granule,0.702,0.909,36.4,22.81,1.295,5.46,3.59,115.2,Passable,35,1
+125,Amlodipine Granules,API Granule,0.616,0.819,33.85,24.77,1.329,4.41,1.87,110.8,Passable,5,1
+127,Glimepiride Granules,API Granule,0.527,0.765,44.9,31.06,1.451,3.14,3.96,88.7,Poor,27,1
+129,Omeprazole Granules,API Granule,0.396,0.559,38.67,29.14,1.411,4.05,2.65,121.6,Poor,47,1
+130,Amoxicillin Granules,API Granule,0.759,0.951,32.54,20.24,1.254,6.6,2.66,139.7,Passable,6,1
+144,Diclofenac Sodium Granules,API Granule,0.562,0.721,35.4,21.95,1.281,5.76,3.31,135.7,Passable,23,1
+146,Pantoprazole Granules,API Granule,0.773,1.01,39.26,23.49,1.307,4.86,3.11,113.4,Passable,48,1
+147,Ibuprofen Granules,API Granule,0.461,0.645,40.22,28.53,1.399,3.83,3.45,110.9,Poor,33,1
+152,Theophylline Granules,API Granule,0.497,0.602,27.19,17.46,1.212,6.62,1.59,144,Fair,68,1
+153,Ranitidine HCl Granules,API Granule,0.626,0.816,32.67,23.33,1.304,5.32,2.23,118.2,Passable,57,1
+155,Losartan Potassium Granules,API Granule,0.425,0.533,33.61,20.21,1.253,5.82,2.74,138.6,Passable,37,1
+157,Losartan Potassium Granules,API Granule,0.393,0.554,37.6,29.15,1.412,4.36,3.32,118.5,Poor,37,1
+164,Aspirin Granules,API Granule,0.575,0.73,34.84,21.2,1.269,5.77,2.47,144,Passable,8,1
+166,Ciprofloxacin Granules,API Granule,0.696,0.832,32.16,16.39,1.196,6.73,1.38,148,Fair,15,1
+168,Aspirin Granules,API Granule,0.553,0.743,37.8,25.63,1.345,4.75,2.83,118.7,Poor,8,1
+169,Ciprofloxacin Granules,API Granule,0.676,0.853,36.14,20.68,1.261,5.82,1.12,139.2,Passable,15,1
+173,Pantoprazole Granules,API Granule,0.782,1.012,35.1,22.7,1.294,5.66,3.93,134.3,Passable,48,1
+178,Ketoprofen Granules,API Granule,0.77,0.964,33.37,20.06,1.251,6.48,1.89,156.2,Passable,35,1
+181,Ciprofloxacin Granules,API Granule,0.597,0.754,31.92,20.75,1.262,5.69,1.27,139.4,Passable,15,1
+184,Naproxen Granules,API Granule,0.796,1.064,39.12,25.19,1.337,4.99,3.38,134.4,Poor,46,1
+185,Atorvastatin Granules,API Granule,0.634,0.786,31.34,19.33,1.24,6.39,1.36,150.2,Fair,9,1
+188,Atorvastatin Granules,API Granule,0.669,0.811,28.83,17.56,1.213,6.03,2.09,163,Fair,9,1
+190,Theophylline Granules,API Granule,0.483,0.581,25.78,16.83,1.202,7.1,2.5,139.4,Fair,68,1
+192,Ciprofloxacin Granules,API Granule,0.616,0.789,31.88,21.9,1.28,5.64,2.09,153.5,Passable,15,1
+194,Theophylline Granules,API Granule,0.554,0.696,34.11,20.4,1.256,6.29,1.99,139.8,Passable,68,1
+196,Glibenclamide Granules,API Granule,0.5,0.694,39.26,28,1.389,4.1,4.07,118.7,Poor,26,1
+204,Ketoprofen Granules,API Granule,0.667,0.832,33.45,19.86,1.248,6.15,1.86,122.3,Fair,35,1
+206,Paracetamol Granules,API Granule,0.425,0.522,34.36,18.57,1.228,6.93,2.79,134.6,Fair,49,1
+208,Ciprofloxacin Granules,API Granule,0.627,0.816,37.43,23.16,1.301,5.06,3.19,135.3,Passable,15,1
+211,Paracetamol Granules,API Granule,0.45,0.578,38.67,22.08,1.283,6.13,3.73,126,Passable,49,1
+215,Ketoprofen Granules,API Granule,0.671,0.815,30.27,17.6,1.214,6.95,2.05,156.2,Fair,35,1
+221,Ketoprofen Granules,API Granule,0.738,0.894,30.02,17.47,1.212,7.27,1.39,140.8,Fair,35,1
+225,Losartan Potassium Granules,API Granule,0.416,0.552,33.56,24.7,1.328,5.09,2.87,111.6,Passable,37,1
+226,Calcium Granules,API Granule,0.741,1.021,37.44,27.42,1.378,4.04,4.56,100.1,Poor,12,1
+228,Metformin HCl Granules,API Granule,0.576,0.77,36.6,25.21,1.337,4.51,1.93,118.4,Poor,42,1
+230,Losartan Potassium Granules,API Granule,0.402,0.53,32.6,24.17,1.319,4.82,2.35,120,Passable,37,1
+238,Theophylline Granules,API Granule,0.539,0.703,33.74,23.41,1.306,5.51,2.18,148.7,Passable,68,1
+239,Atorvastatin Granules,API Granule,0.81,1.036,33.72,21.86,1.28,6.21,3.21,151,Passable,9,1
+251,Theophylline Granules,API Granule,0.565,0.695,30.87,18.71,1.23,6.08,2,159.4,Fair,68,1
+253,Pantoprazole Granules,API Granule,0.723,0.953,35.54,24.15,1.318,5.01,2.98,129.2,Passable,48,1
+257,Losartan Potassium Granules,API Granule,0.411,0.525,33.96,21.71,1.277,5.61,2.09,137.7,Passable,37,1
+268,Glimepiride Granules,API Granule,0.522,0.664,32.95,21.43,1.273,5.23,2.84,108.2,Passable,27,1
+270,Metformin HCl Granules,API Granule,0.604,0.868,44.83,30.38,1.436,2.86,4.02,94.1,Poor,42,1
+272,Losartan Potassium Granules,API Granule,0.459,0.578,34.03,20.55,1.259,6.29,2.73,140.7,Passable,37,1
+274,Omeprazole Granules,API Granule,0.433,0.519,35.02,16.68,1.2,6.61,2.15,131.6,Fair,47,1
+279,Pantoprazole Granules,API Granule,0.783,1.045,36.59,25.02,1.334,4.72,3.73,128.4,Poor,48,1
+281,Amoxicillin Granules,API Granule,0.717,0.933,33.09,23.18,1.302,5.72,2.91,109.3,Passable,6,1
+282,Glimepiride Granules,API Granule,0.511,0.726,39.02,29.67,1.422,3.43,2.89,100.7,Poor,27,1
+288,Omeprazole Granules,API Granule,0.487,0.593,33.05,17.95,1.219,5.68,2.96,122.4,Fair,47,1
+293,Ranitidine HCl Granules,API Granule,0.588,0.762,37.6,22.83,1.296,5.05,2.66,124.2,Passable,57,1
+294,Diclofenac Sodium Granules,API Granule,0.585,0.754,36.09,22.33,1.287,5.86,2.84,129.2,Passable,23,1
+295,Amoxicillin Granules,API Granule,0.754,0.957,34.01,21.24,1.27,5.69,2.55,118.8,Passable,6,1
+299,Theophylline Granules,API Granule,0.512,0.652,34.66,21.48,1.274,6.3,2.51,142.1,Passable,68,1
+306,Losartan Potassium Granules,API Granule,0.379,0.478,30.76,20.68,1.261,5.74,2.23,144,Passable,37,1
+307,Naproxen Granules,API Granule,0.77,1.031,38.29,25.35,1.34,5.58,2.43,134.6,Poor,46,1
+311,Pantoprazole Granules,API Granule,0.756,0.968,35.16,21.94,1.281,5.12,3.06,124,Passable,48,1
+315,Amlodipine Granules,API Granule,0.621,0.851,34.55,26.97,1.369,4.05,2.25,121.9,Poor,5,1
+322,Paracetamol Granules,API Granule,0.443,0.546,34.77,18.81,1.232,6.02,2.31,101.3,Fair,49,1
+325,Ibuprofen Granules,API Granule,0.481,0.713,44.94,32.52,1.482,2.75,3.54,92.7,Poor,33,1
+326,Ketoprofen Granules,API Granule,0.71,0.945,39.05,24.85,1.331,6.11,3.44,116.4,Passable,35,1
+327,Atorvastatin Granules,API Granule,0.686,0.8,31.26,14.2,1.165,7.13,1.62,155.4,Good,9,1
+333,Theophylline Granules,API Granule,0.574,0.679,30.53,15.49,1.183,7.21,0.97,140.4,Fair,68,1
+336,Omeprazole Granules,API Granule,0.5,0.666,39.16,24.97,1.333,4.49,2.1,125.6,Passable,47,1
+342,Losartan Potassium Granules,API Granule,0.443,0.563,37.93,21.27,1.27,5.48,2.5,132.7,Passable,37,1
+344,Amlodipine Granules,API Granule,0.581,0.801,35.15,27.5,1.379,4.53,2.84,113.2,Poor,5,1
+345,Ibuprofen Granules,API Granule,0.514,0.709,37.94,27.5,1.379,4.11,3.52,102.6,Poor,33,1
+348,Ciprofloxacin Granules,API Granule,0.657,0.793,29.85,17.11,1.206,6.48,2.12,135.1,Fair,15,1
+350,Glimepiride Granules,API Granule,0.587,0.794,35.22,26.07,1.353,4.13,2.64,120.5,Poor,27,1
+351,Glimepiride Granules,API Granule,0.529,0.716,37.99,26.14,1.354,4.18,3.86,102.3,Poor,27,1
+356,Glibenclamide Granules,API Granule,0.461,0.633,36.5,27.09,1.372,4.05,3.62,109,Poor,26,1
+358,Ranitidine HCl Granules,API Granule,0.576,0.71,30.76,18.83,1.232,6.1,2.16,142.2,Fair,57,1
+363,Calcium Granules,API Granule,0.674,0.876,35.89,23.09,1.3,5.27,2.58,118.7,Passable,12,1
+364,Amoxicillin Granules,API Granule,0.766,0.969,37.5,20.9,1.264,6.71,2.26,124.8,Passable,6,1
+366,Amlodipine Granules,API Granule,0.568,0.769,39.01,26.16,1.354,4.13,2.52,130.9,Poor,5,1
+367,Amlodipine Granules,API Granule,0.619,0.779,33.65,20.61,1.26,5.32,3.29,147.4,Passable,5,1
+368,Naproxen Granules,API Granule,0.724,0.953,32.74,24.02,1.316,4.92,3.57,117,Passable,46,1
+369,Glibenclamide Granules,API Granule,0.453,0.598,34.88,24.21,1.319,4.62,3.63,112.9,Passable,26,1
+371,Calcium Granules,API Granule,0.776,1.07,40.53,27.5,1.379,3.69,4.19,101.7,Poor,12,1
+372,Amlodipine Granules,API Granule,0.559,0.757,40.07,26.16,1.354,4.03,3.72,104,Poor,5,1
+375,Aspirin Granules,API Granule,0.529,0.676,39.16,21.78,1.279,5.77,3.2,126.5,Passable,8,1
+383,Ketoprofen Granules,API Granule,0.743,0.919,33.46,19.2,1.238,6.51,3.21,118,Fair,35,1
+384,Pantoprazole Granules,API Granule,0.77,1.047,38.07,26.5,1.36,3.97,2.99,118.6,Poor,48,1
+386,Ranitidine HCl Granules,API Granule,0.664,0.877,38.11,24.28,1.321,5.41,2.81,125.1,Passable,57,1
+388,Omeprazole Granules,API Granule,0.46,0.62,35.19,25.76,1.347,5.12,2.58,113.8,Poor,47,1
+398,Theophylline Granules,API Granule,0.545,0.659,30.79,17.26,1.209,6.43,2.52,151.1,Fair,68,1
+400,Amoxicillin Granules,API Granule,0.737,0.899,32.43,17.99,1.219,6.97,2.44,102,Fair,6,1
+401,Pantoprazole Granules,API Granule,0.791,1.012,35.82,21.86,1.28,6.17,2.31,110.6,Passable,48,1
+402,Naproxen Granules,API Granule,0.676,0.916,37.45,26.25,1.356,5.08,1.8,119.9,Poor,46,1
+413,Ranitidine HCl Granules,API Granule,0.558,0.716,33.31,22.06,1.283,5.57,2.85,141.8,Passable,57,1
+415,Theophylline Granules,API Granule,0.609,0.749,30.51,18.72,1.23,6.84,2.04,128.7,Fair,68,1
+417,Calcium Granules,API Granule,0.724,0.975,34.24,25.66,1.345,4.23,3.24,106.7,Poor,12,1
+420,Aspirin Granules,API Granule,0.548,0.749,37.14,26.9,1.368,5.18,3.44,109.2,Poor,8,1
+424,Paracetamol Granules,API Granule,0.423,0.577,36.11,26.74,1.365,4.4,3.81,118.1,Poor,49,1
+433,Aceclofenac Granules,API Granule,0.7,0.978,37.67,28.41,1.397,3.32,3.8,75.2,Poor,2,1
+434,Ibuprofen Granules,API Granule,0.45,0.614,37.5,26.79,1.366,3.82,3.45,107.8,Poor,33,1
+435,Ciprofloxacin Granules,API Granule,0.697,0.826,29.94,15.57,1.184,6.8,2.21,127.8,Fair,15,1
+441,Pantoprazole Granules,API Granule,0.763,0.998,37.89,23.49,1.307,4.61,2.71,128.5,Passable,48,1
+444,Naproxen Granules,API Granule,0.77,0.982,34.83,21.53,1.274,5.98,2.57,129.1,Passable,46,1
+446,Ibuprofen Granules,API Granule,0.492,0.68,38.29,27.59,1.381,4.12,2.68,92.3,Poor,33,1
+455,Aspirin Granules,API Granule,0.568,0.724,34.5,21.63,1.276,5.64,2.92,136.9,Passable,8,1
+456,Glibenclamide Granules,API Granule,0.47,0.615,34.08,23.63,1.309,4.96,4.14,124,Passable,26,1
+457,Aspirin Granules,API Granule,0.604,0.791,37.02,23.66,1.31,4.87,1.99,120.6,Passable,8,1
+458,Ibuprofen Granules,API Granule,0.471,0.64,38.94,26.5,1.361,4.47,3.52,93.2,Poor,33,1
+459,Ciprofloxacin Granules,API Granule,0.635,0.812,31.53,21.83,1.279,6.27,2.38,141.9,Passable,15,1
+464,Diclofenac Sodium Granules,API Granule,0.564,0.702,34.4,19.68,1.245,6.48,2.34,133.2,Fair,23,1
+465,Glibenclamide Granules,API Granule,0.51,0.705,41.39,27.64,1.382,4.63,2.93,124.4,Poor,26,1
+471,Metformin HCl Granules,API Granule,0.445,0.597,36.45,25.54,1.343,4.81,3.12,127.1,Poor,42,1
+473,Amlodipine Granules,API Granule,0.587,0.791,36.78,25.81,1.348,4.56,3.62,118.6,Poor,5,1
+476,Losartan Potassium Granules,API Granule,0.451,0.604,36.17,25.34,1.339,5.14,3.61,125,Poor,37,1
+478,Ibuprofen Granules,API Granule,0.456,0.629,39.43,27.55,1.38,3.58,4.15,114.3,Poor,33,1
+487,Glibenclamide Granules,API Granule,0.53,0.673,35.36,21.3,1.271,6.33,2.57,122.9,Passable,26,1
+488,Aceclofenac Granules,API Granule,0.731,1.023,42.01,28.56,1.4,3.54,3.35,107.7,Poor,2,1
+494,Aspirin Granules,API Granule,0.526,0.698,37.67,24.73,1.329,4.79,2.51,127.3,Passable,8,1
+501,Ranitidine HCl Granules,API Granule,0.618,0.734,30.88,15.78,1.187,7.18,0.89,148.6,Fair,57,1
+514,Ciprofloxacin Granules,API Granule,0.624,0.792,36.64,21.2,1.269,5.52,2.62,126.9,Passable,15,1
+517,Theophylline Granules,API Granule,0.497,0.603,31.43,17.61,1.214,6.68,0.88,137.4,Fair,68,1
+519,Ranitidine HCl Granules,API Granule,0.6,0.746,33.07,19.66,1.245,6.33,2.56,143.9,Fair,57,1
+520,Pantoprazole Granules,API Granule,0.753,1.053,40.66,28.43,1.397,3.94,3.07,97.6,Poor,48,1
+521,Diclofenac Sodium Granules,API Granule,0.533,0.707,35.42,24.55,1.325,5.58,2.62,119.9,Passable,23,1
+530,Naproxen Granules,API Granule,0.73,0.981,39.77,25.62,1.344,5.36,3.16,125.9,Poor,46,1
+534,Ibuprofen Granules,API Granule,0.484,0.703,39.84,31.25,1.455,2.92,4.14,118.5,Poor,33,1
+539,Aceclofenac Granules,API Granule,0.693,0.981,40.13,29.39,1.416,3.83,3.28,120.1,Poor,2,1
+543,Amlodipine Granules,API Granule,0.644,0.926,42.84,30.53,1.439,3.17,3.9,99.4,Poor,5,1
+545,Paracetamol Granules,API Granule,0.474,0.618,35.77,23.36,1.305,4.71,2.58,115.7,Passable,49,1
+550,Metformin HCl Granules,API Granule,0.529,0.706,35.84,24.95,1.333,4.92,1.9,117,Passable,42,1
+551,Theophylline Granules,API Granule,0.552,0.68,30.45,18.85,1.232,5.93,2.35,127.5,Fair,68,1
+552,Theophylline Granules,API Granule,0.562,0.671,28.29,16.29,1.195,7.67,1.88,139.8,Fair,68,1
+557,Atorvastatin Granules,API Granule,0.744,0.938,31.56,20.66,1.26,6.05,3.18,136.3,Passable,9,1
+558,Losartan Potassium Granules,API Granule,0.46,0.573,34.5,19.77,1.246,6.47,2.36,161,Fair,37,1
+559,Glibenclamide Granules,API Granule,0.54,0.718,40.3,24.8,1.33,4.71,2.75,128.5,Passable,26,1
+562,Ibuprofen Granules,API Granule,0.536,0.729,37.83,26.41,1.359,4.78,2.67,117.7,Poor,33,1
+571,Pantoprazole Granules,API Granule,0.684,0.928,35.04,26.33,1.357,3.68,3.76,108.1,Poor,48,1
+574,Paracetamol Granules,API Granule,0.432,0.541,32.12,20.13,1.252,6.2,2.84,157,Passable,49,1
+576,Ciprofloxacin Granules,API Granule,0.636,0.822,34.61,22.64,1.293,5.79,2.6,133.5,Passable,15,1
+580,Aspirin Granules,API Granule,0.504,0.671,35.86,24.86,1.331,5.19,2.55,114.9,Passable,8,1
+582,Paracetamol Granules,API Granule,0.339,0.448,36.73,24.41,1.323,4.99,2.79,136,Passable,49,1
+583,Ranitidine HCl Granules,API Granule,0.669,0.847,34.89,21.07,1.267,6.05,1.82,127.4,Passable,57,1
+584,Ibuprofen Granules,API Granule,0.481,0.66,36.09,27.14,1.373,3.84,2.76,124.3,Poor,33,1
+592,Aceclofenac Granules,API Granule,0.677,0.969,38.81,30.21,1.433,3.47,3.01,114,Poor,2,1
+593,Pantoprazole Granules,API Granule,0.784,1.045,37.25,25,1.333,5.01,2.53,142.3,Poor,48,1
+594,Ciprofloxacin Granules,API Granule,0.624,0.774,31.29,19.46,1.242,5.77,1.65,120,Fair,15,1
+595,Amlodipine Granules,API Granule,0.604,0.811,36.8,25.6,1.344,4.68,3.98,118.8,Poor,5,1
+598,Amlodipine Granules,API Granule,0.569,0.752,37.72,24.36,1.322,5.39,3.31,134.7,Passable,5,1
