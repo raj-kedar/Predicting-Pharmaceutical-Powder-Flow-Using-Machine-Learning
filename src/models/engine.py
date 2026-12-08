@@ -12,8 +12,16 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
-from src.features.flow_metrics import (CARR_EDGES, HAUSNER_EDGES, USP_CLASSES, band, carrs_index,
-                                       hausner_ratio, is_acceptable, is_poor_flow)
+from src.features.flow_metrics import (
+    CARR_EDGES,
+    HAUSNER_EDGES,
+    USP_CLASSES,
+    band,
+    carrs_index,
+    hausner_ratio,
+    is_acceptable,
+    is_poor_flow,
+)
 from src.models.registry import TIERS
 from src.preprocessing.validation import FlowInputError, validate_densities
 
@@ -78,13 +86,13 @@ def select_tier(supplied: dict, bundles: dict) -> tuple[str | None, dict | None]
 def _ml_caveats(tier: str, bundle: dict, bundles: dict, supplied: dict, ranges: dict) -> list[str]:
     features = bundle["features"]
     caveats = [
-        "ESTIMATE, not a measurement. Tapped density was not supplied, so the exact "
-        "pharmacopoeial class could not be computed.",
-        f"Tier '{tier}' ({len(features)} input(s)), validated leave-one-material-out on "
-        f"{bundle['n_materials']} materials: accuracy {bundle['lomo_accuracy']:.1%}, balanced "
-        f"accuracy {bundle['lomo_balanced_acc']:.2f}, against a "
-        f"{bundle['majority_baseline']:.1%} majority baseline. Behaviour on a material "
-        "unlike the training set is unknown.",
+        ("ESTIMATE, not a measurement. Tapped density was not supplied, so the exact "
+         "pharmacopoeial class could not be computed."),
+        (f"Tier '{tier}' ({len(features)} input(s)), validated leave-one-material-out on "
+         f"{bundle['n_materials']} materials: accuracy {bundle['lomo_accuracy']:.1%}, balanced "
+         f"accuracy {bundle['lomo_balanced_acc']:.2f}, against a "
+         f"{bundle['majority_baseline']:.1%} majority baseline. Behaviour on a material "
+         "unlike the training set is unknown."),
     ]
     ignored = [_LABELS[f] for f, v in supplied.items() if v is not None and f not in features]
     if ignored:

@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 
 from api.db.models import AuditLog, Role, User
-from api.media import LocalStorage, S3Storage, sanitize_image
+from api.media import ImageRejected, LocalStorage, S3Storage, sanitize_image
 
 SECRET_TEXT = b"GPS-LAT-18.52-LON-73.85"
 
@@ -69,7 +69,7 @@ def test_image_response_headers_block_misuse(client, analyst):
 
 
 def test_profile_lock_controls_who_can_see(client, make_user):
-    owner, owner_h = make_user(Role.analyst, "owner@example.com")
+    _owner, owner_h = make_user(Role.analyst, "owner@example.com")
     _, other_h = make_user(Role.analyst, "other@example.com")
     _, reviewer_h = make_user(Role.reviewer, "rev@example.com")
     _, admin_h = make_user(Role.admin, "adm@example.com")
@@ -121,7 +121,7 @@ def test_png_disguised_as_jpeg_is_reencoded_safely(client, analyst):
 
 def test_mismatched_magic_and_format_rejected():
     data = b"RIFF\x00\x00\x00\x00WEBP" + png()[12:]
-    with pytest.raises(Exception):
+    with pytest.raises(ImageRejected):
         sanitize_image(data, "image/webp", "profile")
 
 
@@ -303,6 +303,7 @@ def test_superadmin_powers_and_limits(client, make_user):
 
 def test_make_superadmin_script(settings, db, make_user, monkeypatch):
     import sys
+
     from scripts import make_superadmin
     user, _ = make_user(Role.admin, "promote@example.com")
     monkeypatch.setattr(make_superadmin, "load_settings", lambda: settings)
@@ -314,6 +315,7 @@ def test_make_superadmin_script(settings, db, make_user, monkeypatch):
 
 def test_make_superadmin_can_change_email(settings, db, make_user, monkeypatch):
     import sys
+
     from scripts import make_superadmin
     user, _ = make_user(Role.admin, "admin@flowtool.local")
     make_user(Role.analyst, "taken@example.com")

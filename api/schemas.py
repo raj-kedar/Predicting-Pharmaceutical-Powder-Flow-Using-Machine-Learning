@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from typing import Annotated, Optional
+from typing import Annotated
 
-from pydantic import (BaseModel, BeforeValidator, ConfigDict, Field, field_validator,
-                      model_validator)
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_validator, model_validator
 
 from api.db.models import Role
 from api.deps import MAX_INT
@@ -18,7 +17,7 @@ _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
 
 def _no_bool(value):
     if isinstance(value, bool):
-        raise ValueError("Expected a number, not true/false.")
+        raise ValueError("Expected a number, not true/false.")  # noqa: TRY004 - Pydantic needs ValueError
     return value
 
 
@@ -103,10 +102,10 @@ class UserIn(_Input):
 
 
 class UserUpdate(_Input):
-    full_name: Optional[str] = Field(None, min_length=2, max_length=255)
-    role: Optional[Role] = None
-    is_active: Optional[bool] = None
-    password: Optional[Password] = None
+    full_name: str | None = Field(None, min_length=2, max_length=255)
+    role: Role | None = None
+    is_active: bool | None = None
+    password: Password | None = None
 
     @field_validator("full_name")
     @classmethod
@@ -140,13 +139,13 @@ class UserOut(BaseModel):
 
 class _Measurements(_Input):
     bulk_density: Number = Field(gt=0, le=5, allow_inf_nan=False, description="g/mL")
-    tapped_density: Optional[Number] = Field(
+    tapped_density: Number | None = Field(
         None, gt=0, le=5, allow_inf_nan=False,
         description="g/mL. Supplying this gives an EXACT class.")
-    angle_of_repose: Optional[Number] = Field(None, ge=0, le=90, allow_inf_nan=False)
-    particle_size_um: Optional[Number] = Field(None, gt=0, le=100_000, allow_inf_nan=False)
-    moisture_percent: Optional[Number] = Field(None, ge=0, le=100, allow_inf_nan=False)
-    flow_rate_g_s: Optional[Number] = Field(None, ge=0, le=10_000, allow_inf_nan=False)
+    angle_of_repose: Number | None = Field(None, ge=0, le=90, allow_inf_nan=False)
+    particle_size_um: Number | None = Field(None, gt=0, le=100_000, allow_inf_nan=False)
+    moisture_percent: Number | None = Field(None, ge=0, le=100, allow_inf_nan=False)
+    flow_rate_g_s: Number | None = Field(None, ge=0, le=10_000, allow_inf_nan=False)
 
     @model_validator(mode="after")
     def _tapped_not_below_bulk(self):
@@ -156,18 +155,18 @@ class _Measurements(_Input):
 
 
 class ClassifyIn(_Measurements):
-    sample_id: Optional[int] = Field(None, ge=1, le=MAX_INT)
+    sample_id: int | None = Field(None, ge=1, le=MAX_INT)
 
 
 class SampleIn(_Measurements):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     material_name: str = Field(min_length=1, max_length=255)
-    material_type: Optional[str] = Field(None, max_length=64)
+    material_type: str | None = Field(None, max_length=64)
     batch_no: str = Field(min_length=1, max_length=64)
     replicate_no: int = Field(1, ge=1, le=1000)
-    sample_weight_g: Optional[Number] = Field(None, gt=0, le=1_000_000, allow_inf_nan=False)
-    method_ref: Optional[str] = Field(None, max_length=255)
-    notes: Optional[str] = Field(None, max_length=5000)
+    sample_weight_g: Number | None = Field(None, gt=0, le=1_000_000, allow_inf_nan=False)
+    method_ref: str | None = Field(None, max_length=255)
+    notes: str | None = Field(None, max_length=5000)
 
     @field_validator("material_name")
     @classmethod
@@ -188,17 +187,17 @@ class SampleOut(BaseModel):
     batch_no: str
     replicate_no: int
     measured_at: dt.datetime
-    sample_weight_g: Optional[float]
+    sample_weight_g: float | None
     bulk_density: float
-    tapped_density: Optional[float]
-    angle_of_repose: Optional[float]
-    particle_size_um: Optional[float]
-    moisture_percent: Optional[float]
-    flow_rate_g_s: Optional[float]
-    method_ref: Optional[str]
-    notes: Optional[str]
+    tapped_density: float | None
+    angle_of_repose: float | None
+    particle_size_um: float | None
+    moisture_percent: float | None
+    flow_rate_g_s: float | None
+    method_ref: str | None
+    notes: str | None
     is_voided: bool
-    void_reason: Optional[str]
+    void_reason: str | None
 
 
 class VoidIn(_Input):
@@ -223,4 +222,4 @@ class MaterialOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     name: str
-    material_type: Optional[str]
+    material_type: str | None

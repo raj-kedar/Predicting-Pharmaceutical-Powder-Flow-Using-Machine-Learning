@@ -1,11 +1,49 @@
-# Predicting Pharmaceutical Powder Flow Using Machine Learning
+# FlowLytix: Predicting Pharmaceutical Powder Flowability Using Machine Learning
 
-Backend API that classifies pharmaceutical powder flow. It uses the exact USP <1174>
-calculation when bulk and tapped density are measured, and a validated screening model
-only when tapped density is missing. Every response states which method answered.
+Mini project, B.Tech Computer Science and Engineering (AI & ML), School of Computing,
+MIT Vishwaprayag University, Solapur.
 
-> FlowLytix is a decision-support and screening tool, **not a GMP-validated system**. Not for release testing, QC decisions or
-> regulatory submission.
+FlowLytix classifies how well a pharmaceutical powder will flow. It returns the **exact USP <1174>
+class** whenever bulk and tapped density are measured, and a **validated machine-learning estimate**,
+clearly labelled with its accuracy and caveats, only when tapped density is missing. It runs as a
+secure web application on AWS.
+
+![FlowLytix landing page](docs/screenshots/landing.jpg)
+
+> FlowLytix is a decision-support and screening tool, **not a GMP-validated system**. It is not for
+> release testing, QC decisions or regulatory submission.
+
+## Highlights
+
+- **18 powders** measured in the MIT-VPU Pharmacy Laboratory, 15 replicates each (270 measurements).
+- **92.2% accuracy** detecting poor flow on 70 materials the model never saw (balanced accuracy 0.923,
+  MCC 0.842, majority baseline 56.5%). With bulk density and angle of repose only: **82.7%**.
+- **Leakage quantified:** a random train/test split overstated accuracy by up to 51 points, so every
+  model is validated with leave-one-powder-out or leave-one-material-out cross-validation.
+- **Production stack:** FastAPI, Preact, PostgreSQL (Amazon RDS), hardened Docker containers, Caddy
+  HTTPS, one-click stop/start, append-only audit trail and 223 automated tests.
+
+## Documents
+
+| Document | Files |
+|---|---|
+| Mini project report (MIT-VPU format) | [PDF](reports/final_report/FlowLytix_Mini_Project_Report.pdf) · [Word](reports/final_report/FlowLytix_Mini_Project_Report.docx) |
+| Project report v2.0 (industry edition) | [PDF](reports/final_report/FlowLytix_Project_Report_v2.0.pdf) · [Word](reports/final_report/FlowLytix_Project_Report_v2.0.docx) |
+| Research paper draft (IEEE format) | [PDF](reports/research_paper/FlowLytix_Research_Paper_Draft.pdf) · [Word](reports/research_paper/FlowLytix_Research_Paper_Draft.docx) |
+| Analysis notebook | [notebooks/mini_project.ipynb](notebooks/mini_project.ipynb) |
+| Datasets | [data/raw/](data/raw/) (described in [data/raw/README.md](data/raw/README.md)) |
+| Result tables and figures | [results/tables/](results/tables/) · [results/figures/](results/figures/) |
+| AWS deployment guide | [deployment/aws/README.md](deployment/aws/README.md) |
+
+## Screenshots
+
+| Exact USP result | ML estimate with caveats |
+|---|---|
+| ![Exact USP classification](docs/screenshots/classify_exact.jpg) | ![ML estimate](docs/screenshots/classify_ml.jpg) |
+| **Model performance** | **Plain-language guide** |
+| ![Model performance](docs/screenshots/model_perf.jpg) | ![Guide](docs/screenshots/guide.jpg) |
+| **Admin overview** | **Live on AWS over HTTPS** |
+| ![Admin overview](docs/screenshots/admin_overview.jpg) | ![Live on AWS](docs/screenshots/live_aws.jpg) |
 
 ## Methods and performance
 
@@ -24,28 +62,34 @@ comes from a separate orifice test, but it is itself a flow measurement. Quote t
 for the inputs you actually had. Carr's index and Hausner ratio are never model inputs,
 because the target is a band of Carr's index.
 
-## Project structure
+## Repository structure
 
 ```text
-api/            FastAPI service
-  routers/      auth, users, classify, samples, predictions, audit, system
-  db/           schema, engine, integrity triggers
-  classification.py, deps.py, schemas.py, security.py, main.py
-src/            ML and domain code, independent of the web layer
-  data/         dataset loading
-  features/     Carr's index, Hausner ratio, USP bands
-  preprocessing/ physical validation
-  models/       forest, engine, training, verified model loading
-  evaluation/   leave-one-material-out validation
-config/         development, testing and production settings
-scripts/        seed, train, build_manifest, migrate_legacy_db
-tests/          automated test suite
-data/raw/       immutable source data (not committed)
-data/app/       runtime SQLite database (not committed)
-models/         trained models and checksum manifest (not committed)
+api/            FastAPI service: routers, database schema and integrity triggers
 app/            Preact + TypeScript + Vite frontend, served by the API
+src/            ML and domain code: features, preprocessing, models, evaluation
+config/         development, testing and production settings
+scripts/        seed, train, build_manifest, migrations
+tests/          automated test suite (pytest)
+data/raw/       source datasets (laboratory, augmented, compiled)
+data/metadata/  class definitions, feature dictionary, pharmacopoeial limits
+data/processed/ cleaned modelling dataset
+notebooks/      analysis notebook
+results/        result tables and figures
+reports/        project reports and research paper
+docs/           screenshots
+deployment/aws/ AWS deployment scripts and guide
+models/         trained models and checksum manifest (not committed)
 ```
 
+## Main references
+
+- L. Pereira Diaz et al., "Machine learning approaches to the prediction of powder flow behaviour of
+  pharmaceutical materials from physical properties," *Digital Discovery*, 2023.
+  [doi:10.1039/D2DD00106C](https://doi.org/10.1039/D2DD00106C)
+- M. Salehian et al., "A hybrid system of mixture models for the prediction of particle size and shape,
+  density, and flowability of pharmaceutical powder blends," *Int. J. Pharm.: X*, 2024.
+  [doi:10.1016/j.ijpx.2024.100298](https://doi.org/10.1016/j.ijpx.2024.100298)
 ## Run it
 
 From this folder, using the project's Python environment:

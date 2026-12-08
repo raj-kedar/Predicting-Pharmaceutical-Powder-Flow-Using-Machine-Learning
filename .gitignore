@@ -29,11 +29,8 @@ credentials*.json
 .aws/
 .azure/
 
-# Laboratory data (confidential) — keep folder READMEs/.gitkeep only
-data/raw/*
-!data/raw/README.md
+# Runtime and scratch data (raw and processed datasets are published for the project)
 data/interim/*
-data/processed/*
 data/external/*
 data/app/*
 *.db

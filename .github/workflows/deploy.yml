@@ -1,7 +1,7 @@
 name: Deploy
 
 # Manual only, from main. Credentials come from GitHub Environment secrets / OIDC —
-# never hard-coded. Platform steps are added later under deployment/aws or deployment/azure.
+# never hard-coded. The scripted AWS deployment lives in deployment/aws.
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +9,7 @@ on:
         description: "Cloud target"
         required: true
         type: choice
-        options: [aws, azure]
+        options: [aws]
 
 jobs:
   deploy:
@@ -21,4 +21,4 @@ jobs:
       - name: Build container image
         run: docker build -t powder-flow-classifier:${{ github.sha }} .
       - name: Deploy placeholder
-        run: echo "Deployment to ${{ inputs.target }} not configured yet. See docs/deployment.md"
+        run: echo "Deployment to ${{ inputs.target }} is run with the scripts in deployment/aws. See deployment/aws/README.md"

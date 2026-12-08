@@ -113,7 +113,7 @@ def load_bundles(model_dir: Path, version: str) -> tuple[dict[str, dict], dict[s
             with open(path, "rb") as fh:
                 bundle = _RestrictedUnpickler(fh).load()
             _check_bundle(bundle, tier, version)
-        except Exception as exc:  # any corrupt file must disable the tier, not the API
+        except Exception as exc:  # noqa: BLE001 - any corrupt file must disable the tier, not the API
             log.error("Tier '%s' not loaded: %s", tier, exc)
             continue
         bundles[tier] = bundle

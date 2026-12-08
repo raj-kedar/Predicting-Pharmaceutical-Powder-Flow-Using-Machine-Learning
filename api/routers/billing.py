@@ -9,8 +9,17 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import IntegrityError
 from starlette.concurrency import run_in_threadpool
 
-from api.billing import (CURRENCY, PERIOD_DAYS, PLANS, activate_payment, current_subscription,
-                         effective_plan, is_staff, usage_this_month, webhook_signature_valid)
+from api.billing import (
+    CURRENCY,
+    PERIOD_DAYS,
+    PLANS,
+    activate_payment,
+    current_subscription,
+    effective_plan,
+    is_staff,
+    usage_this_month,
+    webhook_signature_valid,
+)
 from api.db.models import Payment
 from api.deps import AppSettings, CurrentUser, DbSession, audit
 

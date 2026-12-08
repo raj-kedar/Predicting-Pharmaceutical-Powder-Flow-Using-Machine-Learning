@@ -1,7 +1,7 @@
 """Leave-one-material-out validation: every test material is unseen."""
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 import numpy as np
 

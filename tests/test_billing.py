@@ -247,9 +247,8 @@ def test_webhook_activates_and_is_idempotent(bclient, buyer, rzp, bdb):
 def test_payments_cannot_be_deleted(bclient, buyer, rzp, billing_app):
     _, headers = buyer
     _order(bclient, headers)
-    with pytest.raises(DBAPIError):
-        with billing_app.state.engine.begin() as connection:
-            connection.execute(text("DELETE FROM payments"))
+    with pytest.raises(DBAPIError), billing_app.state.engine.begin() as connection:
+        connection.execute(text("DELETE FROM payments"))
 
 
 def test_register_creates_free_analyst(client):

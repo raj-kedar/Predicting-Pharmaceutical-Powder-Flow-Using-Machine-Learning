@@ -27,5 +27,5 @@ jobs:
       - name: Raw data must stay immutable
         if: github.event_name == 'pull_request'
         run: |
-          changed=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- data/raw | grep -v '^data/raw/README.md$' || true)
+          changed=$(git diff --name-only --diff-filter=MDR origin/${{ github.base_ref }}...HEAD -- data/raw | grep -v '^data/raw/README.md$' || true)
           if [ -n "$changed" ]; then echo "data/raw modified: $changed"; exit 1; fi

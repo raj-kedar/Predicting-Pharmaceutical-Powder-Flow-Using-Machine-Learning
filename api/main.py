@@ -21,11 +21,22 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError
 
-from api.db.session import build_engine, build_session_factory, init_db
 from api.billing import RazorpayClient
+from api.db.session import build_engine, build_session_factory, init_db
 from api.media import LocalStorage, S3Storage
-from api.routers import (admin, audit, auth, billing, classify, predictions, profile, samples, site,
-                         system, users)
+from api.routers import (
+    admin,
+    audit,
+    auth,
+    billing,
+    classify,
+    predictions,
+    profile,
+    samples,
+    site,
+    system,
+    users,
+)
 from src.config import ROOT, Settings, get_settings
 from src.models.registry import load_bundles
 

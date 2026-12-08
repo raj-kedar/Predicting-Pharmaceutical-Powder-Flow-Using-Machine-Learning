@@ -1,0 +1,6 @@
+model,random_split_accuracy,random_split_macroF1,LOPO_accuracy,LOPO_macroF1
+Logistic Regression,0.494,0.566,0.275,0.175
+Decision Tree,0.733,0.717,0.325,0.199
+Random Forest,0.737,0.716,0.38,0.213
+Gradient Boosting,0.784,0.78,0.275,0.101
+SVM (RBF),0.655,0.724,0.4,0.225

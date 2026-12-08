@@ -7,18 +7,18 @@ import pickle
 os.environ["APP_ENV"] = "testing"
 os.environ["FLOWTOOL_SECRET_KEY"] = "test-secret-key-that-is-long-enough-000000"
 
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import numpy as np
+import pandas as pd
+import pytest
+from fastapi.testclient import TestClient
 
-from api.db.models import Role, Subscription, User, utcnow  # noqa: E402
-from api.main import create_app  # noqa: E402
-from api.security import create_token, hash_password  # noqa: E402
-from src.config import load_settings  # noqa: E402
-from src.models.forest import Forest  # noqa: E402
-from src.models.registry import FEATURES, tier_path, write_manifest  # noqa: E402
-from src.models.train import CLASSES, TIER_FEATURES  # noqa: E402
+from api.db.models import Role, Subscription, User, utcnow
+from api.main import create_app
+from api.security import create_token, hash_password
+from src.config import load_settings
+from src.models.forest import Forest
+from src.models.registry import FEATURES, tier_path, write_manifest
+from src.models.train import CLASSES, TIER_FEATURES
 
 PASSWORD = "correct-horse-battery"
 VERSION = "1.1.0"
