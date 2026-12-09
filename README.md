@@ -113,6 +113,12 @@ Run the tests (needs `requirements-dev.txt`):
 python -m pytest -q
 ```
 
+To run the analysis notebook (`notebooks/mini_project.ipynb`), install its extra libraries:
+
+```powershell
+python -m pip install -r requirements-notebook.txt
+```
+
 ## Frontend
 
 The frontend is a static Preact app with no chart, CSS or router library. Visitors first see

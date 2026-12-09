@@ -1,0 +1,12 @@
+# Analysis notebook (notebooks/mini_project.ipynb). Not needed to run the API.
+# Pinned to the versions the notebook was last run with.
+-r requirements.txt
+scikit-learn==1.9.1
+scipy==1.17.1
+matplotlib==3.11.2
+seaborn==0.13.2
+shap==0.51.0
+# Reads the raw lab workbook in data/raw/
+openpyxl==3.1.5
+# Jupyter kernel for running the notebook in VS Code, PyCharm or Jupyter
+ipykernel==7.4.0
